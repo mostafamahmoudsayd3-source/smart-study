@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Hub</title>
+
+    <link rel="stylesheet" href="styel.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span>SmartStudy<span class="logo-highlight">Hub</span></span>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+
+            <button class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-link" data-page="lectures">
+                <i class="fa-solid fa-book-open"></i>
+                <span>My Lectures</span>
+            </button>
+
+            <button class="nav-link" data-page="upload">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Upload Lecture</span>
+            </button>
+
+            <button class="nav-link" data-page="summary">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>AI Summary</span>
+            </button>
+
+            <button class="nav-link" data-page="flashcards">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Flashcards</span>
+            </button>
+
+            <button class="nav-link" data-page="quiz">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>AI Quiz</span>
+            </button>
+
+            <button class="nav-link" data-page="progress">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>My Progress</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button class="nav-link" data-page="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div class="profile-info">
+                    <h4>Student User</h4>
+                    <p>Free Account</p>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p id="pageSubtitle">Welcome back! Here's your study overview.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button class="icon-button" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="top-avatar">S</div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">YOUR LEARNING SPACE</span>
+                    <h1>Welcome back, Student! 👋</h1>
+                    <p>Keep learning, keep growing. Your next achievement is waiting.</p>
+                    <button class="primary-button" data-go="upload">
+                        <i class="fa-solid fa-plus"></i>
+                        Upload New Lecture
+                    </button>
+                </div>
+
+                <div class="banner-decoration">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+            </div>
+
+
+            <!-- STATS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Lectures</span>
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                    </div>
+                    <h2 id="lectureCount">0</h2>
+                    <p>Uploaded lectures</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Study Summaries</span>
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                    </div>
+                    <h2>12</h2>
+                    <p>Generated summaries</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Flashcards</span>
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                    </div>
+                    <h2>48</h2>
+                    <p>Cards available</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Average Score</span>
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                    </div>
+                    <h2>85%</h2>
+                    <p>Your quiz performance</p>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <!-- RECENT LECTURES -->
+                <div class="content-card recent-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Recent Lectures</h3>
+                            <p>Your recently uploaded files</p>
+                        </div>
+
+                        <button class="text-button" data-go="lectures">
+                            View All
+                        </button>
+                    </div>
+
+                    <div id="recentLectures" class="lecture-list">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <p>No lectures uploaded yet.</p>
+                            <button class="text-button" data-go="upload">
+                                Upload your first lecture
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+                <div class="content-card progress-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Study Progress</h3>
+                            <p>Your learning activity</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-circle">
+                        <div class="circle-inner">
+                            <h2>75%</h2>
+                            <span>Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-description">
+                        <p><span class="dot purple-dot"></span> Learning progress</p>
+                        <p><span class="dot dark-dot"></span> Remaining progress</p>
+                    </div>
+
+                    <button class="secondary-button full-button" data-go="progress">
+                        View Detailed Progress
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <div class="content-card quick-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Continue your learning journey</p>
+                    </div>
+                </div>
+
+                <div class="quick-grid">
+
+                    <button class="quick-item" data-go="upload">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Upload Lecture</span>
+                    </button>
+
+                    <button class="quick-item" data-go="summary">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>AI Summary</span>
+                    </button>
+
+                    <button class="quick-item" data-go="flashcards">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Flashcards</span>
+                    </button>
+
+                    <button class="quick-item" data-go="quiz">
+                        <i class="fa-solid fa-clipboard-question"></i>
+                        <span>Start Quiz</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LECTURES PAGE -->
+        <section class="page" id="lectures">
+
+            <div class="page-intro">
+                <div>
+                    <h1>My Lectures</h1>
+                    <p>Manage all your uploaded study materials.</p>
+                </div>
+
+                <button class="primary-button" data-go="upload">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Lecture
+                </button>
+            </div>
+
+            <div id="allLectures" class="lectures-grid">
+
+                <div class="empty-state">
+                    <i class="fa-solid fa-book-open"></i>
+                    <h3>No lectures yet</h3>
+                    <p>Upload your first lecture to get started.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPLOAD PAGE -->
+        <section class="page" id="upload">
+
+            <div class="page-intro">
+                <div>
+                    <h1>Upload Lecture</h1>
+                    <p>Upload your PDF or add a YouTube video link.</p>
+                </div>
+            </div>
+
+            <div class="content-card upload-card">
+
+                <form id="uploadForm">
+
+                    <label for="lectureName">Lecture Name</label>
+                    <input
+                        type="text"
+                        id="lectureName"
+                        placeholder="Example: Computer Networks - Lecture 1"
+                        required
+                    >
+
+                    <label for="subjectName">Subject</label>
+                    <input
+                        type="text"
+                        id="subjectName"
+                        placeholder="Example: Computer Networks"
+                        required
+                    >
+
+                    <div class="upload-divider">
+                        <span>UPLOAD PDF FILE</span>
+                    </div>
+
+                    <label class="drop-zone" id="dropZone" for="pdfFile">
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                        <h3>Drag & Drop your PDF here</h3>
+
+                        <p>or click to browse files</p>
+
+                        <span>PDF files only</span>
+
+                        <input
+                            type="file"
+                            id="pdfFile"
+                            accept=".pdf,application/pdf"
+                            hidden
+                        >
+
+                    </label>
+
+                    <div id="fileInfo" class="file-info hidden"></div>
+
+                    <div class="upload-divider">
+                        <span>OR ADD VIDEO LINK</span>
+                    </div>
+
+                    <label for="videoLink">YouTube URL</label>
+
+                    <input
+                        type="url"
+                        id="videoLink"
+                        placeholder="https://www.youtube.com/watch?v=..."
+                    >
+
+                    <button type="submit" class="primary-button full-button">
+                        <i class="fa-solid fa-upload"></i>
+                        Add Lecture
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY PAGE -->
+        <section class="page" id="summary">
+
+            <div class="page-intro">
+                <div>
+                    <h1>AI Summary</h1>
+                    <p>Turn your lectures into easy-to-understand notes.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <div class="ai-heading">
+                    <div class="ai-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h3>Smart AI Summary</h3>
+                        <p>AI-powered study assistant</p>
+                    </div>
+                </div>
+
+                <label for="summaryLecture">Choose a lecture</label>
+
+                <select id="summaryLecture">
+                    <option value="">Select a lecture</option>
+                </select>
+
+                <button class="primary-button full-button" id="generateSummary">
+                    <i class="fa-solid fa-sparkles"></i>
+                    Generate Summary
+                </button>
+
+                <div id="summaryResult" class="result-area">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <p>Your generated summary will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FLASHCARDS PAGE -->
+        <section class="page" id="flashcards">
+
+            <div class="page-intro">
+                <div>
+                    <h1>Flashcards</h1>
+                    <p>Test your memory with interactive cards.</p>
+                </div>
+            </div>
+
+            <div class="content-card flashcard-container">
+
+                <div class="flashcard-counter" id="flashCounter">
+                    Card 1 / 4
+                </div>
+
+                <div class="flashcard" id="flashcard">
+
+                    <span class="card-label">QUESTION</span>
+
+                    <h2 id="flashQuestion">
+                        What is HTML?
+                    </h2>
+
+                    <span class="flip-hint">
+                        Click the card to reveal the answer
+                    </span>
+
+                </div>
+
+                <div class="flash-controls">
+
+                    <button class="secondary-button" id="prevCard">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Previous
+                    </button>
+
+                    <button class="primary-button" id="nextCard">
+                        Next
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+                <p class="flash-help">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Try answering before revealing the answer.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUIZ PAGE -->
+        <section class="page" id="quiz">
+
+            <div class="page-intro">
+                <div>
+                    <h1>AI Quiz</h1>
+                    <p>Test your knowledge and improve your skills.</p>
+                </div>
+            </div>
+
+            <div class="content-card quiz-container">
+
+                <div class="quiz-top">
+                    <span id="questionNumber">Question 1 of 5</span>
+                    <span id="quizScore">Score: 0</span>
+                </div>
+
+                <div class="quiz-progress">
+                    <div id="quizProgressBar"></div>
+                </div>
+
+                <h2 id="quizQuestion">Loading question...</h2>
+
+                <div id="quizOptions" class="quiz-options"></div>
+
+                <p id="quizFeedback"></p>
+
+                <button class="primary-button full-button" id="nextQuestion" disabled>
+                    Next Question
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS PAGE -->
+        <section class="page" id="progress">
+
+            <div class="page-intro">
+                <div>
+                    <h1>My Progress</h1>
+                    <p>Track your learning performance.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Quizzes</span>
+                    <h2 id="totalQuizzes">0</h2>
+                    <p>Completed quizzes</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Correct Answers</span>
+                    <h2 id="totalCorrect">0</h2>
+                    <p>Correct responses</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Best Score</span>
+                    <h2 id="bestScore">0%</h2>
+                    <p>Your highest score</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Study Materials</span>
+                    <h2 id="materialCount">0</h2>
+                    <p>Total uploaded lectures</p>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Quiz History</h3>
+                        <p>Your previous quiz results</p>
+                    </div>
+                </div>
+
+                <div id="quizHistory">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <p>No quiz results yet. Complete a quiz to see your progress.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="settings">
+
+            <div class="page-intro">
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your study hub preferences.</p>
+                </div>
+            </div>
+
+            <div class="content-card settings-card">
+                <h3>Account Information</h3>
+                <label>Display Name</label>
+                <input type="text" value="Student User" id="displayName">
+
+                <label>Account Type</label>
+                <input type="text" value="Free Account" disabled>
+
+                <button class="primary-button" id="saveSettings">
+                    Save Changes
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            Smart Study Hub © 2026 - Learn Smarter, Not Harder.
+        </footer>
+
+    </main>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
